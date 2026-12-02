@@ -5,7 +5,7 @@ error_reporting(E_ALL);
 
 session_start();
 
-define('BASE', '/jelajah-tiket/');
+define('BASE', getenv('BASE_URL') !== false && getenv('BASE_URL') !== '' ? getenv('BASE_URL') : '/jelajah-tiket/');
 
 function jt_env($k, $d) { $v = getenv($k); return ($v === false || $v === '') ? $d : $v; }
 
