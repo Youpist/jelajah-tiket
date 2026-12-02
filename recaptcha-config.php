@@ -1,0 +1,5 @@
+<?php
+
+define('RECAPTCHA_SECRET_KEY', '6Le8_TEuAAAAAEvvXHCLxCG22c4miCATKFdHTCSR');
+
+?>

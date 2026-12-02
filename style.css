@@ -1,0 +1,395 @@
+
+/* ==============================
+   1. Pengaturan Warna Website
+============================== */
+:root {
+    --g: #1f6b4a;
+    --gd: #154d35;
+    --bg: #f6f8f6;
+    --card: #ffffff;
+    --tx: #1d2a24;
+    --mu: #6b7a72;
+    --bd: #dfe6e1;
+    --red: #c62828;
+}
+
+
+/* ==============================
+   2. Pengaturan Dasar
+============================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--tx);
+    line-height: 1.5;
+}
+
+
+/* ==============================
+   3. Bagian Header dan Navigasi
+============================== */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--card);
+    border-bottom: 1px solid var(--bd);
+}
+
+.nav {
+    max-width: 1000px;
+    margin: auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: var(--g);
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav a.l {
+    color: var(--tx);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.nav a.l:hover {
+    color: var(--g);
+}
+
+.sp {
+    flex: 1;
+}
+
+
+/* ==============================
+   4. Input dan Tombol
+============================== */
+input,
+select {
+    padding: 8px 10px;
+    font: inherit;
+    color: var(--tx);
+    background: var(--bg);
+    border: 1px solid var(--bd);
+    border-radius: 8px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 9px 16px;
+    background: var(--g);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--gd);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ==============================
+   5. Bagian Konten Utama
+============================== */
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px 16px 60px;
+}
+
+h2 {
+    margin: 24px 0 12px;
+    font-size: 20px;
+}
+
+
+/* ==============================
+   6. Bagian Banner Utama
+============================== */
+.hero {
+    margin-bottom: 24px;
+    padding: 44px 24px;
+    color: white;
+    border-radius: 16px;
+    background: linear-gradient(
+        135deg,
+        #154d35,
+        #2e8b62 60%,
+        #6cc29a
+    );
+}
+
+.hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 5vw, 38px);
+}
+
+.hero p {
+    max-width: 520px;
+    margin: 0 0 16px;
+}
+
+
+/* ==============================
+   7. Kategori dan Filter
+============================== */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.chip {
+    padding: 6px 14px;
+    color: var(--tx);
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 99px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.chip.on {
+    color: white;
+    background: var(--g);
+    border-color: var(--g);
+}
+
+
+/* ==============================
+   8. Daftar dan Kartu Wisata
+============================== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(250px, 1fr)
+    );
+    gap: 16px;
+}
+
+.card {
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.img {
+    position: relative;
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+}
+
+.tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 2px 8px;
+    color: white;
+    background: var(--g);
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.cb {
+    padding: 12px 14px;
+}
+
+.cb b {
+    display: block;
+}
+
+.cb small {
+    color: var(--mu);
+}
+
+.price {
+    margin-top: 6px;
+    color: var(--red);
+    font-weight: bold;
+}
+
+
+/* ==============================
+   9. Halaman Detail Wisata
+============================== */
+.hero-img {
+    height: 260px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+}
+
+.two {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 20px;
+    align-items: start;
+}
+
+
+/* ==============================
+   10. Kotak Informasi dan Form
+============================== */
+.box {
+    margin-bottom: 14px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+}
+
+.box input {
+    width: 100%;
+}
+
+label {
+    display: block;
+    margin: 10px 0 4px;
+    color: var(--mu);
+    font-size: 13px;
+}
+
+
+/* ==============================
+   11. Baris dan Jumlah Tiket
+============================== */
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty button {
+    width: 32px;
+    height: 32px;
+    color: var(--tx);
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+
+/* ==============================
+   12. Tabel Data Pesanan
+============================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--bd);
+}
+
+.overflow {
+    overflow-x: auto;
+}
+
+
+/* ==============================
+   13. Status dan Informasi
+============================== */
+.ok {
+    color: var(--g);
+    font-weight: 600;
+}
+
+.err {
+    margin-top: 8px;
+    color: var(--red);
+    font-size: 14px;
+}
+
+.empty {
+    padding: 20px;
+    color: var(--mu);
+    text-align: center;
+}
+
+
+/* ==============================
+   14. Statistik
+============================== */
+.stat {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.stat .box {
+    text-align: center;
+}
+
+.stat b {
+    color: var(--g);
+    font-size: 24px;
+}
+
+
+/* ==============================
+   15. Bagian Footer
+============================== */
+footer {
+    padding: 24px;
+    color: var(--mu);
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* ==============================
+   16. Tampilan Mobile
+============================== */
+@media (max-width: 720px) {
+    .two {
+        grid-template-columns: 1fr;
+    }
+}
