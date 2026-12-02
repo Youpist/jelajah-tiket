@@ -1,18 +1,31 @@
 <?php
-$host = "localhost";
-$user = "root";
-$password = "";
-$database = "jelajah_tiket";
+function jt_env($k, $d) { $v = getenv($k); return ($v === false || $v === '') ? $d : $v; }
+
+function jt_auto_import(PDO $pdo) {
+    // Impor database.sql sekali jika DB_AUTO_IMPORT=1 dan tabel users belum ada.
+    if (jt_env('DB_AUTO_IMPORT', '0') !== '1') return;
+    if ($pdo->query("SHOW TABLES LIKE 'users'")->fetch()) return;
+    $pdo->setAttribute(PDO::ATTR_EMULATE_PREPARES, true);
+    $pdo->exec(file_get_contents(__DIR__ . '/database.sql'));
+}
+
+$host = jt_env('MYSQLHOST', 'localhost');
+$port = jt_env('MYSQLPORT', '3306');
+$user = jt_env('MYSQLUSER', 'root');
+$password = jt_env('MYSQLPASSWORD', '');
+$database = jt_env('MYSQLDATABASE', 'jelajah_tiket');
 
 try {
     $pdo = new PDO(
-        "mysql:host=$host;dbname=$database;charset=utf8mb4",
+        "mysql:host=$host;port=$port;dbname=$database;charset=utf8mb4",
         $user,
         $password
     );
 
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+
+    jt_auto_import($pdo);
 
 } catch (PDOException $e) {
     die("Koneksi database gagal: " . $e->getMessage());

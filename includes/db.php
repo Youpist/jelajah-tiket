@@ -5,7 +5,17 @@ error_reporting(E_ALL);
 
 session_start();
 
-define('BASE', '/jelajahi-tiket/');
+define('BASE', getenv('BASE_URL') !== false && getenv('BASE_URL') !== '' ? getenv('BASE_URL') : '/jelajah-tiket/');
+
+function jt_env($k, $d) { $v = getenv($k); return ($v === false || $v === '') ? $d : $v; }
+
+function jt_auto_import(PDO $pdo) {
+    // Impor database.sql sekali jika DB_AUTO_IMPORT=1 dan tabel users belum ada.
+    if (jt_env('DB_AUTO_IMPORT', '0') !== '1') return;
+    if ($pdo->query("SHOW TABLES LIKE 'users'")->fetch()) return;
+    $pdo->setAttribute(PDO::ATTR_EMULATE_PREPARES, true);
+    $pdo->exec(file_get_contents(__DIR__ . '/../database.sql'));
+}
 
 $pdo = new PDO(
     'mysql:host=localhost;dbname=jelajah_tiket;charset=utf8mb4',
