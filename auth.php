@@ -55,7 +55,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $hasil = json_decode($verifikasi, true);
 
                 if (empty($hasil['success'])) {
-                    $error = 'Verifikasi CAPTCHA gagal. Silakan coba lagi.';
+                    $kode = !empty($hasil['error-codes']) ? ' (' . implode(', ', $hasil['error-codes']) . ')' : '';
+                    $error = 'Verifikasi CAPTCHA gagal' . $kode . '. Silakan coba lagi.';
                 }
             }
         }
