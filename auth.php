@@ -252,7 +252,7 @@ $judul = $tab === 'masuk' ? 'Masuk' : 'Daftar Akun';
                 <div style="margin: 18px 0;">
                     <div
                         class="g-recaptcha"
-                        data-sitekey="6Le8_TEuAAAAAKwR5uerUmbLP8apJB24uD-BdmB1"
+                        data-sitekey="6LdkJD0uAAAAAABjrYsd_5K-LjRYHmiVPBifRllV"
                     ></div>
                 </div>
 
