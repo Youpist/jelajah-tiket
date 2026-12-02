@@ -11,6 +11,14 @@ function jt_env($k, $d) {
     return ($v === false || $v === '') ? $d : $v;
 }
 
+function jt_env_any(array $keys, $d) {
+    foreach ($keys as $k) {
+        $v = jt_env($k, '');
+        if ($v !== '') return $v;
+    }
+    return $d;
+}
+
 define('BASE', jt_env('BASE_URL', '/jelajah-tiket/'));
 
 function jt_auto_import(PDO $pdo) {
@@ -21,13 +29,13 @@ function jt_auto_import(PDO $pdo) {
     $pdo->exec(file_get_contents(__DIR__ . '/../database.sql'));
 }
 
-$jt_db_url = jt_env('MYSQL_URL', jt_env('DATABASE_URL', ''));
+$jt_db_url = jt_env_any(['MYSQL_URL', 'DATABASE_URL'], '');
 $jt_parts = $jt_db_url !== '' ? parse_url($jt_db_url) : [];
-$jt_host = jt_env('MYSQLHOST', $jt_parts['host'] ?? 'localhost');
-$jt_port = jt_env('MYSQLPORT', (string)($jt_parts['port'] ?? '3306'));
-$jt_name = jt_env('MYSQLDATABASE', isset($jt_parts['path']) ? ltrim($jt_parts['path'], '/') : 'jelajah_tiket');
-$jt_user = jt_env('MYSQLUSER', $jt_parts['user'] ?? 'root');
-$jt_pass = jt_env('MYSQLPASSWORD', $jt_parts['pass'] ?? '');
+$jt_host = jt_env_any(['MYSQLHOST', 'MYSQL_HOST'], $jt_parts['host'] ?? 'localhost');
+$jt_port = jt_env_any(['MYSQLPORT', 'MYSQL_PORT'], (string)($jt_parts['port'] ?? '3306'));
+$jt_name = jt_env_any(['MYSQLDATABASE', 'MYSQL_DATABASE'], isset($jt_parts['path']) ? ltrim($jt_parts['path'], '/') : 'jelajah_tiket');
+$jt_user = jt_env_any(['MYSQLUSER', 'MYSQL_USER'], $jt_parts['user'] ?? 'root');
+$jt_pass = jt_env_any(['MYSQLPASSWORD', 'MYSQL_PASSWORD', 'MYSQL_ROOT_PASSWORD'], $jt_parts['pass'] ?? '');
 
 $pdo = new PDO(
     'mysql:host=' . $jt_host . ';port=' . $jt_port . ';dbname=' . $jt_name . ';charset=utf8mb4',
