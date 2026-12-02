@@ -18,14 +18,16 @@ function jt_auto_import(PDO $pdo) {
 }
 
 $pdo = new PDO(
-    'mysql:host=localhost;dbname=jelajah_tiket;charset=utf8mb4',
-    'root',
-    '',
+    'mysql:host=' . jt_env('MYSQLHOST', 'localhost') . ';port=' . jt_env('MYSQLPORT', '3306') . ';dbname=' . jt_env('MYSQLDATABASE', 'jelajah_tiket') . ';charset=utf8mb4',
+    jt_env('MYSQLUSER', 'root'),
+    jt_env('MYSQLPASSWORD', ''),
     [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     ]
 );
+
+jt_auto_import($pdo);
 
 function e($s) {
     return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
