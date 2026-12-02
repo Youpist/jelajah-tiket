@@ -14,7 +14,7 @@ $email = trim($_POST['email'] ?? '');
 $noHp  = trim($_POST['no_hp'] ?? '');
 
 if (
-    $nama === '' || mb_strlen($nama) > 100 ||
+    $nama === '' || (function_exists('mb_strlen') ? mb_strlen($nama) : strlen($nama)) > 100 ||
     !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 100 ||
     $noHp === '' || strlen($noHp) > 15
 ) {
