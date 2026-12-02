@@ -5,7 +5,7 @@ error_reporting(E_ALL);
 
 session_start();
 
-define('BASE', '/jelajah-tiket/');
+define('BASE', '/jelajahi-tiket/');
 
 $pdo = new PDO(
     'mysql:host=localhost;dbname=jelajah_tiket;charset=utf8mb4',
